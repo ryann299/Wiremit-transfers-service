@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfers | Wiremit</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="/">wiremit<span>.</span></a>
+    <label class="profile"> Customer <select id="customer" aria-label="Demo customer"></select></label>
+  </div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Transfers</h1><p>Send USD to a saved recipient and track your transfers.</p></div>
+    <div class="layout">
+      <section class="card">
+        <h2>New transfer</h2>
+        <form id="transfer">
+          <label for="recipient">Saved recipient</label>
+          <select id="recipient" required></select>
+          <label for="amount">Amount in USD</label>
+          <input id="amount" inputmode="decimal" placeholder="0.00" required aria-describedby="limits">
+          <small id="limits">USD 10–1,000 · 3% fee, minimum USD 2</small>
+          <dl class="quote">
+            <div><dt>Transfer fee</dt><dd id="fee">—</dd></div>
+            <div><dt>Total to pay</dt><dd id="total">—</dd></div>
+          </dl>
+          <button id="send" type="submit" disabled>Create transfer</button>
+        </form>
+        <section id="rejected-transfer" class="rejected-transfer" role="alert" hidden>
+          <h3>Rejected transfer</h3>
+          <p id="rejected-details"></p>
+          <p id="rejected-reason"></p>
+        </section>
+      </section>
+      <section class="card history">
+        <div class="section-title"><h2>Transfer history</h2>
+          <select id="status" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="PENDING">Pending</option><option value="PAID">Paid</option>
+            <option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+        <p id="activity" role="status"></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Recipient</th><th>Amount</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+data/
+.env
+node_modules/
+.vs/
+bin/
+obj/
+.local/
+wiremit-startup.log

@@ -1,0 +1,14 @@
+services:
+  wiremit:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "${PORT:-3000}"
+      DATABASE_PATH: "${DATABASE_PATH:-data/wiremit.db}"
+    volumes:
+      - wiremit-data:/app/data
+volumes:
+  wiremit-data:
+
